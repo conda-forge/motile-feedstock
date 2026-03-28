@@ -1,5 +1,5 @@
 {% set name = "motile" %}
-{% set version = "0.3.0" %}
+{% set version = "0.4.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,11 +7,11 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 110fac7eacfec9df5f7407ef5696561eff079ed651118b71cf677576a9371b7c
+  sha256: 10dd7dd3bcf586ef389148ca91aadeb163f05f50020b8acafcd4050b574f385d
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation 
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
