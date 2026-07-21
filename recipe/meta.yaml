@@ -1,5 +1,5 @@
 {% set name = "motile" %}
-{% set version = "1.0.0" %}
+{% set version = "1.0.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 9e9dcc4cd8da4a63e71dc4057a56ee91b62cc468c53cee48feb90ba9894122a1
+  sha256: 705ddcb2d20a792f366744ff887b53fc59737044e56222ed00ce2fc658e2953a
 
 build:
   noarch: python
