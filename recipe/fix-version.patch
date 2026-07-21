@@ -1,0 +1,9 @@
+diff --git a/motile/__init__.py b/motile/__init__.py
+index 91345ca..5c5fe59 100644
+--- a/motile/__init__.py
++++ b/motile/__init__.py
+@@ -3,3 +3,3 @@ from .track_graph import TrackGraph
+ 
+ __all__ = ["Solver", "TrackGraph"]
+-__version__ = "1.0.0"
++__version__ = "1.0.1"

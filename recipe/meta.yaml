@@ -1,17 +1,20 @@
 {% set name = "motile" %}
-{% set version = "0.3.0" %}
+{% set version = "1.0.1" %}
+{% set python_min = "3.9" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 110fac7eacfec9df5f7407ef5696561eff079ed651118b71cf677576a9371b7c
+  url: https://github.com/funkelab/motile/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: 83ad8a4a4a8ee002201988ff9a4c10b2d903a81f5e46e94eb49519e3a8e4c30c
+  patches:
+    - fix-version.patch
 
 build:
   noarch: python
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation 
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
 
 requirements:
@@ -19,14 +22,12 @@ requirements:
     - python {{ python_min }}
     - pip
     - hatchling
-    - hatch-vcs
   run:
     - python >={{ python_min }}
-    - numpy
     - networkx
-    - ilpy >=0.5.0
+    - ilpy >=0.6.0
+    - numpy
     - structsvm
-    - pyscipopt
 
 test:
   imports:
@@ -36,6 +37,7 @@ test:
     - python {{ python_min }}
   commands:
     - pip check
+    - python -c "import motile; assert motile.__version__ == '{{ version }}'"
 
 about:
   home: https://github.com/funkelab/motile
